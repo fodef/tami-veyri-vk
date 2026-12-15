@@ -1,0 +1,27 @@
+name: Tami Web
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Restore verified game
+        run: |
+          cat game.part* > game.zip
+          echo '8cc62b34fd180aa9103868ddb0df08cd9547bd797587599193c332a4e2a3892e  game.zip' | sha256sum -c -
+          unzip -q game.zip -d site
+          test -s site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
