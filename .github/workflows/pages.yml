@@ -16,7 +16,7 @@ jobs:
       - name: Restore verified game
         run: |
           cat game.part* > game.zip
-          echo '59bcd1e0cfb65c14c94dfa2b4b8dd10e44a251f7961b55b2d404bccf080fab4c  game.zip' | sha256sum -c -
+          echo 'cfe18b35a9a57c80eda9bec41df088ce97f9349ec63b5b922b22b9158baefbf6  game.zip' | sha256sum -c -
           unzip -q game.zip -d site
           test -s site/index.html
       - uses: actions/upload-pages-artifact@v4
